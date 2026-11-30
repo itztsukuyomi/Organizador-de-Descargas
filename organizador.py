@@ -83,9 +83,14 @@ def organizar(carpeta):
 
     segundos = time.time() - inicio             # Detiene el cronómetro
     print(f"\n¡Listo! Organicé {movidos} archivos en {segundos:.3f} segundos.")
-    if conteo:
-        detalle = " · ".join(f"{cat}: {cant}" for cat, cant in conteo.items())
-        print(detalle)
+
+    print("\nRESUMEN DE ARCHIVOS ORGANIZADOS")
+    categorias_resumen = list(CATEGORIAS.keys()) + ["Otros"]
+
+    for categoria in categorias_resumen:
+        print(f"{categoria}: {conteo.get(categoria, 0)}")
+
+    print(f"Total: {sum(conteo.values())} archivos")
 
 
 # Esto se ejecuta cuando corres:  python organizador.py
