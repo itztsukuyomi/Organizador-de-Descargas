@@ -59,13 +59,16 @@ def guardar_historial(registros):
 
 def organizar(carpeta):
     """Mueve cada archivo de la carpeta a la subcarpeta de su categoría."""
-    if not carpeta.exists():
-        print(f"No encontré la carpeta '{carpeta}'. ¿Ejecutaste crear_desorden.py?")
-        return
+    print("\nRESUMEN DE ARCHIVOS POR CATEGORÍA")
+    for categoria, cantidad in conteo.items():
+        print(f"{categoria}: {cantidad}")
+
+    print(f"Total: {movidos} archivos")
 
     inicio = time.time()                        # Empieza el cronómetro
     movidos = 0                                 # Contador de archivos movidos
-    conteo = {}                                 # Cantidad de archivos por categoría
+    conteo = {categoria: 0 for categoria in CATEGORIAS}
+    conteo["Otros"] = 0                             # Cantidad de archivos por categoría
     registros = []                              # Lista de movimientos para el historial
 
     for archivo in carpeta.iterdir():           # Recorre lo que hay adentro
@@ -83,9 +86,14 @@ def organizar(carpeta):
 
     segundos = time.time() - inicio             # Detiene el cronómetro
     print(f"\n¡Listo! Organicé {movidos} archivos en {segundos:.3f} segundos.")
-    if conteo:
-        detalle = " · ".join(f"{cat}: {cant}" for cat, cant in conteo.items())
-        print(detalle)
+
+    print("\nRESUMEN DE ARCHIVOS ORGANIZADOS")
+    categorias_resumen = list(CATEGORIAS.keys()) + ["Otros"]
+
+    for categoria in categorias_resumen:
+        print(f"{categoria}: {conteo.get(categoria, 0)}")
+
+    print(f"Total: {sum(conteo.values())} archivos")
 
 
 # Esto se ejecuta cuando corres:  python organizador.py
