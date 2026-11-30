@@ -5,8 +5,8 @@ Toma una carpeta desordenada y mueve cada archivo a una subcarpeta
 según su tipo: Imagenes, Documentos, Videos, Musica, Comprimidos, Otros.
 
 Cómo usarlo:
-    1. Crea la carpeta de prueba:   python crear_desorden.py
-    2. Ordénala:                    python organizador.py
+1. Crea la carpeta de prueba:   python crear_desorden.py
+2. Ordénala:                    python organizador.py
 
 Solo usa módulos que ya vienen con Python. No hay que instalar nada.
 """
@@ -50,6 +50,7 @@ def organizar(carpeta):
 
     inicio = time.time()                        # Empieza el cronómetro
     movidos = 0                                 # Contador de archivos movidos
+    conteo = {}                                 # Cantidad de archivos por categoría
 
     for archivo in carpeta.iterdir():           # Recorre lo que hay adentro
         if archivo.is_file():                   # Ignora las carpetas
@@ -59,9 +60,13 @@ def organizar(carpeta):
             shutil.move(str(archivo), str(destino / archivo.name))
             print(f"  {archivo.name}  ->  {categoria}/")
             movidos += 1                        # Suma uno al contador
+            conteo[categoria] = conteo.get(categoria, 0) + 1
 
     segundos = time.time() - inicio             # Detiene el cronómetro
     print(f"\n¡Listo! Organicé {movidos} archivos en {segundos:.3f} segundos.")
+    if conteo:
+        detalle = " · ".join(f"{cat}: {cant}" for cat, cant in conteo.items())
+        print(detalle)
 
 
 # Esto se ejecuta cuando corres:  python organizador.py
