@@ -35,8 +35,17 @@ Si `python` no funciona en tu computador, usa `py`.
 
 1. **Configuración** (arriba): la carpeta a ordenar y las categorías. Casi todos los cambios empiezan aquí.
 2. **`categoria_de()`**: mira la extensión de un archivo y decide su categoría.
-3. **`organizar()`**: recorre la carpeta, mueve cada archivo y cuenta cuántos movió y cuánto se demoró.
+3. **`organizar()`**: recorre la carpeta, mueve cada archivo, cuenta cuántos movió en total y por cada categoría, y mide cuánto se demoró.
 4. **`if __name__ == "__main__":`**: lo que se ejecuta cuando corres `python organizador.py`.
 ## Historial de ejecuciones
 
 Cada vez que ejecutas `organizador.py`, el script guarda automáticamente la fecha, la hora y el detalle de los archivos movidos en el archivo `historial.txt`, acumulando el registro de todas las ejecuciones.
+
+## Ejemplo de salida
+
+Al terminar, muestra el total y cuántos archivos fueron a cada categoría:
+
+```text
+¡Listo! Organicé 11 archivos en 0.015 segundos.
+Imagenes: 3 · Documentos: 4 · Videos: 2 · Otros: 2
+```
