@@ -11,9 +11,10 @@ Cómo usarlo:
 Solo usa módulos que ya vienen con Python. No hay que instalar nada.
 """
 
-from pathlib import Path   # Para trabajar con carpetas y archivos
-import shutil              # Para mover archivos
-import time                # Para medir cuánto se demora
+from datetime import datetime  # Para registrar fecha y hora en el historial
+from pathlib import Path       # Para trabajar con carpetas y archivos
+import shutil                  # Para mover archivos
+import time                    # Para medir cuánto se demora
 
 # ------------------------------------------------------------------
 # CONFIGURACIÓN: cambia estos valores para adaptar el organizador
@@ -22,6 +23,7 @@ import time                # Para medir cuánto se demora
 # Carpeta que se va a ordenar. Empezamos con una de prueba para no
 # tocar tu carpeta de Descargas real.
 CARPETA = Path("descargas_de_prueba")
+ARCHIVO_HISTORIAL = Path("historial.txt")
 
 # Cada categoría y las extensiones que le pertenecen
 CATEGORIAS = {
@@ -42,6 +44,19 @@ def categoria_de(archivo):
     return "Otros"                              # Si no está en ninguna
 
 
+def guardar_historial(registros):
+    """Agrega la fecha, hora y lista de archivos movidos a historial.txt."""
+    if not registros:
+        return
+
+    fecha_hora = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with ARCHIVO_HISTORIAL.open("a", encoding="utf-8") as f:
+        f.write(f"=== Ejecución: {fecha_hora} ({len(registros)} archivos) ===\n")
+        for linea in registros:
+            f.write(f"  {linea}\n")
+        f.write("\n")
+
+
 def organizar(carpeta):
     """Mueve cada archivo de la carpeta a la subcarpeta de su categoría."""
     if not carpeta.exists():
@@ -51,6 +66,7 @@ def organizar(carpeta):
     inicio = time.time()                        # Empieza el cronómetro
     movidos = 0                                 # Contador de archivos movidos
     conteo = {}                                 # Cantidad de archivos por categoría
+    registros = []                              # Lista de movimientos para el historial
 
     for archivo in carpeta.iterdir():           # Recorre lo que hay adentro
         if archivo.is_file():                   # Ignora las carpetas
@@ -59,8 +75,11 @@ def organizar(carpeta):
             destino.mkdir(exist_ok=True)        # Crea la subcarpeta si no existe
             shutil.move(str(archivo), str(destino / archivo.name))
             print(f"  {archivo.name}  ->  {categoria}/")
+            registros.append(f"{archivo.name} -> {categoria}/")
             movidos += 1                        # Suma uno al contador
             conteo[categoria] = conteo.get(categoria, 0) + 1
+
+    guardar_historial(registros)
 
     segundos = time.time() - inicio             # Detiene el cronómetro
     print(f"\n¡Listo! Organicé {movidos} archivos en {segundos:.3f} segundos.")

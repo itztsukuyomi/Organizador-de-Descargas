@@ -37,6 +37,9 @@ Si `python` no funciona en tu computador, usa `py`.
 2. **`categoria_de()`**: mira la extensión de un archivo y decide su categoría.
 3. **`organizar()`**: recorre la carpeta, mueve cada archivo, cuenta cuántos movió en total y por cada categoría, y mide cuánto se demoró.
 4. **`if __name__ == "__main__":`**: lo que se ejecuta cuando corres `python organizador.py`.
+## Historial de ejecuciones
+
+Cada vez que ejecutas `organizador.py`, el script guarda automáticamente la fecha, la hora y el detalle de los archivos movidos en el archivo `historial.txt`, acumulando el registro de todas las ejecuciones.
 
 ## Ejemplo de salida
 
